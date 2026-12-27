@@ -1,6 +1,6 @@
 
 import express from "express";
-
+import productRoutes from "./modules/products/product.routes.js";
 const app = express();
 
 // Middleware to read JSON request bodies
@@ -13,5 +13,9 @@ app.get("/health", (req, res) => {
     message: "Inventory API is running",
   });
 });
+
+//product  api
+app.use("/api/products", productRoutes);
+
 
 export default app;
