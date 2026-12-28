@@ -32,4 +32,31 @@ router.post("/", async (req, res) => {
   }
 });
 
+
+
+
+
+
+
+// Get all products
+router.get("/", async (req, res) => {
+  try {
+    const products = await prisma.product.findMany();
+
+    return res.status(200).json({
+      success: true,
+      count: products.length,
+      data: products,
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Something went wrong",
+    });
+  }
+});
+
+
 export default router;
